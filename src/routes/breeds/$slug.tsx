@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Heart, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { breeds, CONTACT_INFO, getBreedBySlug, getCallHref, getWhatsAppHref } from "@/lib/breeds";
 
 export const Route = createFileRoute("/breeds/$slug")({
@@ -34,15 +35,7 @@ function BreedDetailPage() {
   if (!breed) {
     return (
       <main className="min-h-screen bg-background text-foreground">
-        <header className="site-header">
-          <Link className="brand-mark" to="/" aria-label="Dogswalla home">
-            <span className="brand-icon"><Heart aria-hidden="true" /></span>
-            <span>Dogs<span className="brand-amp">walla</span></span>
-          </Link>
-          <Button asChild className="header-cta">
-            <Link to="/">All breeds <ArrowRight aria-hidden="true" /></Link>
-          </Button>
-        </header>
+        <SiteHeader />
         <section className="breed-not-found">
           <p className="eyebrow">BREED NOT FOUND</p>
           <h1>We couldn’t find that breed.</h1>
@@ -68,21 +61,7 @@ function BreedDetailPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground" id="top">
-      <header className="site-header">
-        <Link className="brand-mark" to="/" aria-label="Dogswalla home">
-          <span className="brand-icon"><Heart aria-hidden="true" /></span>
-          <span>Dogs<span className="brand-amp">walla</span></span>
-        </Link>
-        <nav className="site-nav" aria-label="Main navigation">
-          <Link to="/">All breeds</Link>
-          <a href="#delhi-ncr-care">Delhi NCR guide</a>
-        </nav>
-        <Button asChild className="header-cta">
-          <a href={getCallHref()}>
-            <Phone aria-hidden="true" /> Call Now
-          </a>
-        </Button>
-      </header>
+      <SiteHeader />
 
       <section className="breed-hero-section">
         <div className="breed-breadcrumb">
